@@ -1,3 +1,5 @@
+export const instant = false;
+
 import { getPokemon } from "../../lib/pokemon";
 import { notFound } from "next/navigation";
 
