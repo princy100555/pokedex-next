@@ -9,12 +9,16 @@ export type Pokemon = {
 };
 
 export async function getPokemonList(limit = 151): Promise<Pokemon[]> {
-  const res = await fetch(`${API}/pokemon?limit=${limit}`);
+  const res = await fetch(`${API}/pokemon?limit=${limit}`, {
+    cache: "no-store",
+  });
   const data = await res.json();
 
   return Promise.all(
     data.results.map(async (p: { url: string }) => {
-      const detail = await fetch(p.url).then((r) => r.json());
+      const detail = await fetch(p.url, { cache: "no-store" }).then((r) =>
+        r.json()
+      );
       return {
         id: detail.id,
         name: detail.name,
@@ -29,7 +33,9 @@ export async function getPokemonList(limit = 151): Promise<Pokemon[]> {
 export async function getPokemon(
   identifier: string | number
 ): Promise<Pokemon | null> {
-  const res = await fetch(`${API}/pokemon/${identifier}`);
+  const res = await fetch(`${API}/pokemon/${identifier}`, {
+    cache: "no-store",
+  });
   if (!res.ok) return null;
   const detail = await res.json();
 
